@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: alpineresources
+spec:
+  containers:
+  - name: alpine
+    image: alpine
+    command : ['sh','-c','echo the app is runnign && sleep 10']
+    resources: 
+      requests:
+        memory: "64Mi"
+        cpu: "250m"
+      limits:
+        memory: "128Mi"
+        cpu: "500m"  
+

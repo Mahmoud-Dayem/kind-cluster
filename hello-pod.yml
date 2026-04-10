@@ -1,0 +1,18 @@
+#create 2 containers in a pod 
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-nginx-mysql-pod
+  labels:
+    app: nginx
+    env: dev
+
+spec:
+  containers:
+  - name: mysql
+    image: mysql
+    env:
+    - name:  MYSQL-ROOT_PASSWORD
+      value: "rootpassword"
+    ports:
+    -  containerPort: 3306

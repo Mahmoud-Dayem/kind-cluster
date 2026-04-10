@@ -1,0 +1,41 @@
+# kubectl create -f k8s.yml
+
+# docker build . -t mahmouddayem/k8s-web-server
+# docker login
+# docker push mahmouddayem/k8s-web-server
+# after that use kubernetesFile to create deployment
+# kubectl expose deploy nginx-deployment --port=3000
+# #ge ips by kubectl get pods -owide
+# minikube ssh
+# curl 10.10.10.11.10:3000
+# #then delete the service by k delete svc servicename
+# kubectl expose deploy nginx-deployment --type=NodePort --port=3000
+# minikube service nginx-deployment
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-deploy
+  labels:
+    app: webserver
+spec:
+  replicas: 3
+  strategy: 
+    type: Recreate
+  selector:
+    matchLabels:
+      app: webserver
+  template:
+    metadata:
+      labels:
+        app: webserver
+    spec:
+      containers:
+      - name: k8s-web-server
+        image: mahmouddayem/k8s-web-server:1.2.0
+        ports:
+        - containerPort: 80
+        env:
+         - name: app
+           value: "nginx"
+           

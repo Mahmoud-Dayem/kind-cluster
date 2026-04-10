@@ -1,0 +1,17 @@
+#create 2 containers in a pod 
+apiVersion: v1
+kind: Pod
+metadata:
+  name: webserver
+  labels:
+    app: nginx
+    env: production
+    webserver: nginx
+    owner: Eyad
+
+spec:
+  containers:
+  - name: nginx
+    image: nginx
+    ports:
+    - containerPort: 80
